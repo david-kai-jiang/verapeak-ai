@@ -27,9 +27,34 @@ document.addEventListener('DOMContentLoaded', () => {
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      formStatus.textContent = 'Merci ! Votre demande a été reçue — nous vous répondrons sous 24h.';
-      formStatus.classList.remove('hidden');
-      form.reset();
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours...';
+
+      const data = new FormData(form);
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
+      })
+        .then(() => {
+          formStatus.textContent = 'Merci ! Votre demande a été reçue — nous vous répondrons sous 24h.';
+          formStatus.classList.remove('hidden', 'text-red-400');
+          formStatus.classList.add('text-cyan-300');
+          form.reset();
+        })
+        .catch(() => {
+          formStatus.textContent = "Une erreur est survenue. Réessayez ou écrivez-nous directement à contact@verapeakai.com.";
+          formStatus.classList.remove('hidden', 'text-cyan-300');
+          formStatus.classList.add('text-red-400');
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        });
     });
   }
 });

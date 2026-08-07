@@ -333,29 +333,33 @@
         <p class="text-slate-400">Places limitées chaque mois — réservez votre appel découverte dès aujourd'hui.</p>
       </div>
 
-      <form id="contact-form" class="reveal glass-card rounded-3xl p-8 sm:p-10 space-y-5">
+      <form id="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="reveal glass-card rounded-3xl p-8 sm:p-10 space-y-5">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hidden">
+          <label>Ne pas remplir si vous êtes humain : <input name="bot-field"></label>
+        </p>
         <div class="grid sm:grid-cols-2 gap-5">
           <div>
             <label class="block text-xs font-medium text-slate-400 mb-2">Nom complet</label>
-            <input type="text" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" placeholder="Votre nom">
+            <input type="text" name="name" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" placeholder="Votre nom">
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-400 mb-2">Entreprise</label>
-            <input type="text" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" placeholder="Nom de votre PME">
+            <input type="text" name="entreprise" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" placeholder="Nom de votre PME">
           </div>
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-2">Courriel</label>
-          <input type="email" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" placeholder="vous@entreprise.com">
+          <input type="email" name="email" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" placeholder="vous@entreprise.com">
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-400 mb-2">Parlez-nous de votre projet</label>
-          <textarea rows="4" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" placeholder="Quels processus aimeriez-vous automatiser ?"></textarea>
+          <textarea rows="4" name="message" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" placeholder="Quels processus aimeriez-vous automatiser ?"></textarea>
         </div>
         <button type="submit" class="w-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 px-7 py-3.5 text-sm font-semibold text-white glow-btn">
           Envoyer ma demande
         </button>
-        <p id="form-status" class="hidden text-center text-sm text-cyan-300 pt-2"></p>
+        <p id="form-status" class="hidden text-center text-sm pt-2"></p>
       </form>
     </div>
   </section>
@@ -377,6 +381,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
