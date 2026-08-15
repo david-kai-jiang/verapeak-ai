@@ -44,6 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
           formStatus.textContent = 'Merci ! Votre demande a été reçue — nous vous répondrons sous 24h.';
           formStatus.classList.remove('hidden', 'text-red-400');
           formStatus.classList.add('text-cyan-300');
+          if (typeof fbq === 'function') {
+            fbq('track', 'Lead');
+          }
           form.reset();
         })
         .catch(() => {
